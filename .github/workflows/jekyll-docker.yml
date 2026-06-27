@@ -1,0 +1,45 @@
+name: Jekyll site CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the site in the jekyll/builder container
+      run: |
+        docker run \
+        -v ${{ github.workspace }}:/srv/jekyll -v ${{ github.workspace }}/_site:/srv/jekyll/_site \
+        jekyll/builder:latest /bin/bash -c "chmod -R 777 /srv/jekyll && jekyll build --future"
+https://github.com/nali40177-crypto/al-rayyanacademypql
+<title>Al Rayyan Academy | Online Quran Classes UK, USA & Worldwide</title>
+
+<meta name="description" content="Learn Quran online with qualified teachers. Nazra, Hifz, Tajweed, Tafseer and Islamiyat classes for children and adults worldwide. Free trial class available.">
+
+<meta name="keywords" content="Online Quran Academy, Quran Classes UK, Quran Classes USA, Nazra Quran, Hifz Quran, Tajweed Classes, Online Islamic Studies, Al Rayyan Academy">
+
+<meta name="author" content="Al Rayyan Academy">
+
+<meta property="og:title" content="Al Rayyan Academy">
+<meta property="og:description" content="Online Quran & Islamic Education Worldwide">
+<meta property="og:type" content="website">
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.alrayyanacademy.com/sitemap.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+   <url>
+      <loc>https://www.alrayyanacademy.com/</loc>
+      <priority>1.0</priority>
+   </url>
+</urlset>google-site-verification=3yvzR8T_jKQljZhlK-Kh3YaxQK_R94RmDN4LMfpYAhA
